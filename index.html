@@ -1,745 +1,569 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Sam's Club $500 Reward Opportunity | GroceryClaim</title>
-  <meta name="description" content="Start below. Follow the simple steps to become eligible for a $500 Sam's Club reward.">
-  <meta property="og:title" content="Sam's Club $500 Reward Opportunity | GroceryClaim">
-  <meta property="og:description" content="Start below. Follow the simple steps to become eligible for a $500 Sam's Club reward.">
-  <meta property="og:type" content="website">
-
-  <!-- Google Fonts: DM Serif Display & Manrope -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Claim Your $500 Sam's Club Gift Card | Holiday Edition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      background-color: #F4F7FA;
-      color: #0F233C;
-      font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
-      line-height: 1.5;
+      background: linear-gradient(180deg, #eef2f6 0%, #f4f6f9 50%, #f8fafc 100%);
+      color: #131921;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       -webkit-font-smoothing: antialiased;
-    }
-
-    .page-width, .campaign-width {
-      max-width: 600px;
-      margin: 0 auto;
-      padding: 0 18px;
-    }
-
-    /* Site Header */
-    .site-header {
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid #E1E8F0;
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      padding: 12px 0;
-    }
-
-    .header-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .wordmark {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      color: #004B8D;
-      text-decoration: none;
-      font-weight: 800;
-      font-size: 1.1rem;
-      letter-spacing: -0.02em;
-    }
-
-    .header-pill {
-      background: #E8F2FC;
-      color: #0062BD;
-      text-decoration: none;
-      font-size: 0.75rem;
-      font-weight: 800;
-      padding: 5px 12px;
-      border-radius: 9999px;
-    }
-
-    /* Hero Section */
-    .grocery-hero {
-      padding-top: 16px;
-      text-align: center;
-    }
-
-    .reward-art-link {
-      display: block;
-      text-decoration: none;
-      color: inherit;
-    }
-
-    .reward-art {
+      overflow-x: hidden;
+      min-height: 100dvh;
       position: relative;
-      max-width: 600px;
-      margin: 0 auto;
-      border-radius: 18px;
+    }
+    @keyframes ptSparkfall {
+      0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(105vh) rotate(360deg); opacity: 0.1; }
+    }
+    @keyframes ptCtaPulse {
+      0%, 100% { box-shadow: 0 4px 14px rgba(0, 103, 160, 0.35); }
+      50% { box-shadow: 0 4px 24px rgba(0, 103, 160, 0.6); }
+    }
+    .pt-spark-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
       overflow: hidden;
-      box-shadow: 0 6px 22px -4px rgba(0, 75, 141, 0.14);
-      border: 1px solid #DCE5F0;
-      background: #FFFFFF;
     }
-
-    .reward-art img {
-      width: 100%;
-      height: 220px;
-      object-fit: cover;
-      display: block;
-    }
-
-    .reward-amount {
+    .pt-spark-item {
       position: absolute;
-      bottom: 12px;
-      left: 12px;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.9);
-      border-radius: 12px;
-      padding: 8px 14px;
-      text-align: left;
-      box-shadow: 0 8px 20px -4px rgba(0, 0, 0, 0.16);
+      top: -20px;
+      animation: ptSparkfall linear infinite;
     }
-
-    .reward-amount span {
-      display: block;
-      font-size: 0.62rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: #0062BD;
-    }
-
-    .reward-amount strong {
-      display: block;
-      font-size: 1.75rem;
-      font-weight: 800;
-      color: #004B8D;
-      line-height: 1.05;
-      margin-top: 1px;
-    }
-
-    .reward-amount small {
-      display: block;
-      font-size: 0.65rem;
-      color: #546A84;
-      font-weight: 700;
-    }
-
-    .reward-tap-badge {
-      position: absolute;
-      bottom: 12px;
-      right: 12px;
-      background: #0062BD;
-      color: #FFFFFF;
-      font-size: 0.75rem;
-      font-weight: 800;
-      padding: 8px 14px;
-      border-radius: 10px;
-      box-shadow: 0 4px 12px rgba(0, 98, 189, 0.35);
-    }
-
-    .hero-copy h1 {
-      font-family: 'DM Serif Display', Georgia, serif;
-      font-size: 2rem;
-      font-weight: 400;
-      line-height: 1.18;
-      color: #0F233C;
-      margin-top: 18px;
-    }
-
-    .hero-copy p {
-      font-size: 0.92rem;
-      color: #465A70;
-      margin-top: 8px;
-      line-height: 1.45;
-    }
-
-    /* Entry CTA Section */
-    .entry-section {
-      margin-top: 18px;
-      text-align: center;
-    }
-
-    .entry-button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      width: 100%;
-      max-width: 440px;
-      background: linear-gradient(180deg, #006CE0 0%, #0056B3 100%);
-      color: #FFFFFF;
-      text-decoration: none;
-      font-weight: 800;
-      font-size: 1.08rem;
-      padding: 16px 26px;
-      border-radius: 12px;
-      box-shadow: 0 6px 18px -2px rgba(0, 98, 189, 0.4);
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .entry-button:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 8px 22px -2px rgba(0, 98, 189, 0.5);
-    }
-
-    .entry-button:active {
-      transform: scale(0.99);
-    }
-
-    .entry-section p {
-      font-size: 0.74rem;
-      color: #5C7086;
-      margin-top: 7px;
-      font-weight: 600;
-    }
-
-    /* Live Claims Ticker */
-    .claim-ticker {
-      margin-top: 18px;
-    }
-
-    .claim-card-link {
-      display: block;
-      text-decoration: none;
-      color: inherit;
-    }
-
-    .claim-card {
-      background: #FFFFFF;
-      border: 1px solid #DCE5F0;
-      border-radius: 14px;
-      padding: 12px 16px;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      box-shadow: 0 2px 8px -2px rgba(0, 0, 0, 0.04);
-      transition: opacity 0.35s ease, transform 0.35s ease;
-    }
-
-    .claim-card.fade-out {
-      opacity: 0;
-      transform: translateY(-6px);
-    }
-
-    .claim-avatar {
-      position: relative;
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      background: #E8F2FC;
-      color: #004B8D;
-      font-weight: 800;
-      font-size: 0.85rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .claim-badge {
-      position: absolute;
-      bottom: -2px;
-      right: -2px;
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      background: #0062BD;
-      color: #FFFFFF;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border: 2px solid #FFFFFF;
-    }
-
-    .claim-body strong {
-      display: block;
-      font-size: 0.875rem;
-      color: #0F233C;
-    }
-
-    .claim-body span {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 0.75rem;
-      color: #546A84;
-      margin-top: 2px;
-    }
-
-    .claim-verified-icon {
-      color: #0062BD;
-    }
-
-    /* Claim Steps */
-    .claim-steps {
-      margin-top: 20px;
-      background: #FFFFFF;
-      border: 1px solid #DCE5F0;
-      border-radius: 18px;
-      padding: 20px 18px;
-      box-shadow: 0 2px 8px -2px rgba(0, 0, 0, 0.04);
-    }
-
-    .steps-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid #EDF2F7;
-      padding-bottom: 12px;
-      margin-bottom: 16px;
-    }
-
-    .steps-header h2 {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 1.02rem;
-      font-weight: 800;
-      color: #0F233C;
-    }
-
-    .steps-header span {
-      font-size: 0.72rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      background: #E8F2FC;
-      color: #0062BD;
-      padding: 3px 10px;
-      border-radius: 9999px;
-    }
-
-    .claim-steps ol {
-      list-style: none;
+    .pt-shell {
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      min-height: 100dvh;
+      position: relative;
+      z-index: 10;
     }
-
-    .claim-steps li {
+    .pt-col {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
       display: flex;
-      align-items: flex-start;
-      gap: 14px;
+      flex-direction: column;
+      flex: 1;
     }
-
-    .claim-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: #E8F2FC;
-      color: #0062BD;
+    .pt-banner {
+      background: linear-gradient(90deg, #004973 0%, #0067a0 50%, #004973 100%);
+      padding: 10px 16px;
+      text-align: center;
+    }
+    .pt-banner p {
+      color: #FFFFFF;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .pt-hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 22px 24px 16px;
+    }
+    .pt-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(0, 73, 115, 0.14);
+      box-shadow: 0 2px 6px rgba(0, 73, 115, 0.06);
+      padding: 5px 13px;
+      border-radius: 9999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #004973;
+      margin-bottom: 12px;
+    }
+    .pt-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #00b67a;
+      box-shadow: 0 0 0 3px rgba(0, 182, 122, 0.2);
+      flex-shrink: 0;
+    }
+    .pt-count {
+      display: inline-block;
+      color: #131921;
+      font-weight: 800;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+    .pt-count.bump {
+      opacity: 0.35;
+      transform: translateY(-2px);
+    }
+    .pt-brand {
+      font-size: clamp(1.6rem, 6vw, 2rem);
+      font-weight: 800;
+      color: #0067a0;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 4px;
+    }
+    .pt-hero h1 {
+      font-size: clamp(1.35rem, 5vw, 1.7rem);
+      font-weight: 800;
+      line-height: 1.3;
+      color: #131921;
+    }
+    .pt-hero p {
+      font-size: clamp(0.85rem, 3.5vw, 0.95rem);
+      color: #6b7280;
+      margin-top: 6px;
+      line-height: 1.45;
+    }
+    .pt-hero p b { color: #131921; font-weight: 700; }
+    .pt-steps {
+      padding: 0 20px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .pt-step-card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-radius: 16px;
+      padding: 15px 16px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      box-shadow: 0 2px 8px rgba(0, 73, 115, 0.08);
+      border: 1px solid rgba(0, 73, 115, 0.1);
+    }
+    .pt-step-card.has-tip { align-items: flex-start; }
+    .pt-badge {
+      flex-shrink: 0;
+      width: 36px;
+      height: 36px;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, #004973 0%, #0067a0 100%);
       display: flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .step-label {
-      display: block;
-      font-size: 0.68rem;
+      color: #FFFFFF;
+      font-size: 0.875rem;
       font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: #0062BD;
     }
-
-    .claim-steps h3 {
-      font-size: 0.94rem;
+    .pt-step-body { flex: 1; }
+    .pt-step-card p {
+      font-size: clamp(0.88rem, 3.8vw, 1rem);
       font-weight: 700;
-      color: #0F233C;
-      margin-top: 1px;
+      color: #131921;
     }
-
-    .claim-steps p {
-      font-size: 0.8rem;
-      color: #546A84;
-      margin-top: 2px;
-      line-height: 1.4;
+    .pt-tip {
+      margin-top: 7px;
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #0c4a6e;
+      line-height: 1.38;
     }
-
-    /* FAQs */
-    .faq-section {
-      margin-top: 28px;
-      background: #FFFFFF;
-      border: 1px solid #DCE5F0;
-      border-radius: 18px;
-      padding: 6px 18px;
-      box-shadow: 0 2px 8px -2px rgba(0, 0, 0, 0.04);
+    .pt-tip strong { font-weight: 800; color: #082f49; }
+    .pt-cta-wrap { padding: 8px 20px; }
+    .pt-cta-btn {
+      display: block;
+      width: 100%;
+      background: linear-gradient(135deg, #0067a0 0%, #004973 100%);
+      color: #FFFFFF;
+      text-align: center;
+      font-size: clamp(1.02rem, 4.5vw, 1.2rem);
+      font-weight: 800;
+      padding: clamp(0.95rem, 3.5vw, 1.15rem);
+      border-radius: 9999px;
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      touch-action: manipulation;
+      animation: ptCtaPulse 2.5s ease-in-out infinite;
+      transition: transform 0.15s ease, filter 0.15s ease;
     }
-
-    details {
-      border-bottom: 1px solid #EDF2F7;
-      padding: 15px 0;
+    .pt-cta-btn:hover { filter: brightness(1.05); transform: translateY(-1px); }
+    .pt-cta-btn:active { transform: scale(0.98); }
+    .pt-cta-sub {
+      text-align: center;
+      font-size: 11px;
+      color: #6b7280;
+      margin-top: 10px;
     }
-
-    details:last-child {
-      border-bottom: none;
+    .pt-faq-wrap { padding: 16px 20px 24px; }
+    .pt-faq-wrap h2 {
+      font-size: clamp(1.05rem, 4.5vw, 1.2rem);
+      font-weight: 800;
+      margin-bottom: 12px;
+      color: #131921;
     }
-
-    summary {
+    .pt-faq-list { display: flex; flex-direction: column; gap: 8px; }
+    .pt-faq-item {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0, 73, 115, 0.08);
+      border: 1px solid rgba(0, 73, 115, 0.1);
+      overflow: hidden;
+    }
+    .pt-faq-btn {
+      width: 100%;
+      border: none;
+      background: transparent;
+      padding: 14px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       cursor: pointer;
+      font-family: inherit;
+      font-size: clamp(0.84rem, 3.5vw, 0.92rem);
       font-weight: 700;
-      font-size: 0.92rem;
-      color: #0F233C;
-      list-style: none;
-      transition: color 0.15s;
+      color: #131921;
+      text-align: left;
+      touch-action: manipulation;
     }
-
-    summary::-webkit-details-marker {
-      display: none;
-    }
-
-    summary:hover {
-      color: #0062BD;
-    }
-
-    summary svg {
-      transition: transform 0.2s ease;
-      color: #6E8299;
-      flex-shrink: 0;
-    }
-
-    details[open] summary svg {
-      transform: rotate(180deg);
-      color: #0062BD;
-    }
-
-    .faq-content {
-      margin-top: 8px;
-      font-size: 0.84rem;
-      color: #465A70;
-      line-height: 1.55;
-    }
-
-    /* Footer */
-    .site-footer {
-      border-top: 1px solid #DCE5F0;
-      background: #FFFFFF;
-      padding: 32px 0 50px;
-      margin-top: 40px;
-      text-align: center;
-    }
-
-    .footer-disclosure {
-      font-size: 0.7rem;
-      color: #6E8299;
+    .pt-faq-body {
+      padding: 0 16px 14px;
+      font-size: 0.82rem;
+      color: #4b5563;
       line-height: 1.5;
-      max-width: 520px;
-      margin: 12px auto 0;
-    }
-
-    .copyright {
-      font-size: 0.7rem;
-      color: #8FA0B3;
-      margin-top: 12px;
-    }
-
-    /* Mobile Sticky Bottom CTA (Safe-Area Aware) */
-    .mobile-entry {
       display: none;
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      z-index: 50;
-      background: #FFFFFF;
-      border-top: 1px solid #DCE5F0;
-      padding: 10px 16px calc(12px + env(safe-area-inset-bottom));
+    }
+    .pt-faq-item.open .pt-faq-body { display: block; }
+    .pt-faq-item.open .pt-faq-arrow { transform: rotate(180deg); }
+    .pt-faq-arrow {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+    .pt-reviews-wrap { margin-top: auto; padding: 20px 20px 32px; }
+    .pt-tp-summary {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+    .pt-tp-row { display: flex; gap: 3px; }
+    .pt-tp-box {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #00b67a;
+      width: 22px;
+      height: 22px;
+    }
+    .pt-tp-score { font-size: 0.82rem; color: #6b7280; }
+    .pt-tp-score b { color: #131921; }
+    .pt-tp-based {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.72rem;
+      color: #9ca3af;
+    }
+    .pt-tp-based b { margin: 0 2px; color: #4b5563; }
+    .pt-tp-logo { font-weight: 800; color: #191c1f; font-size: 0.75rem; }
+    .pt-tp-logo span { color: #00b67a; }
+    .pt-review-card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      box-shadow: 0 2px 8px rgba(0, 73, 115, 0.08);
+      border: 1px solid rgba(0, 73, 115, 0.1);
+    }
+    .pt-review-stars { display: flex; gap: 2px; margin-bottom: 8px; }
+    .pt-review-star-sm {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #00b67a;
+      width: 18px;
+      height: 18px;
+    }
+    .pt-review-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #131921;
+      margin-bottom: 4px;
+    }
+    .pt-review-text {
+      font-size: 0.82rem;
+      color: #4b5563;
+      line-height: 1.5;
+      margin-bottom: 10px;
+    }
+    .pt-review-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .pt-review-author { font-size: 0.75rem; font-weight: 600; color: #131921; }
+    .pt-review-date { font-size: 0.72rem; color: #9ca3af; }
+    .pt-legal {
       text-align: center;
-      box-shadow: 0 -6px 20px rgba(15, 35, 60, 0.1);
-    }
-
-    .mobile-entry .entry-button {
-      padding: 14px 20px;
-      font-size: 1rem;
-    }
-
-    @media (max-width: 640px) {
-      .reward-art img {
-        height: 175px;
-      }
-      .hero-copy h1 {
-        font-size: 1.7rem;
-        margin-top: 14px;
-      }
-      .mobile-entry {
-        display: block;
-      }
-      .site-footer {
-        padding-bottom: calc(95px + env(safe-area-inset-bottom));
-      }
+      font-size: 0.68rem;
+      color: #9ca3af;
+      margin-top: 14px;
+      line-height: 1.45;
     }
   </style>
 </head>
-
 <body>
-  <!-- Header (Links directly to offer instead of reloading "/") -->
-  <header class="site-header">
-    <div class="page-width header-inner">
-      <a class="wordmark" href="https://blitzrewarded.com/o/23/912896">
-        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="m15 11-1 9"></path>
-          <path d="m19 11-4-7"></path>
-          <path d="M2 11h20"></path>
-          <path d="m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4"></path>
-          <path d="M4.5 15.5h15"></path>
-          <path d="m5 11 4-7"></path>
-          <path d="m9 11 1 9"></path>
-        </svg>
-        <span>GroceryClaim</span>
-      </a>
-      <a class="header-pill" href="https://blitzrewarded.com/o/23/912896">$500 Sam's Club</a>
+  <div class="pt-spark-layer" id="sparkLayer" aria-hidden="true"></div>
+
+  <div class="pt-shell">
+    <div class="pt-banner">
+      <p>13,420+ People Already Claimed</p>
     </div>
-  </header>
 
-  <main class="grocery-page">
-    <!-- Hero Section -->
-    <section class="grocery-hero">
-      <div class="page-width">
-        <!-- Entire hero image and $500 badge are now clickable -->
-        <a href="https://blitzrewarded.com/o/23/912896" class="reward-art-link">
-          <div class="reward-art">
-            <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1200&q=80" alt="Sam's Club Grocery Reward">
-            <div class="reward-amount">
-              <span>Sam's Club</span>
-              <strong>$500</strong>
-              <small>Reward Opportunity</small>
-            </div>
-            <div class="reward-tap-badge">Tap to Start →</div>
-          </div>
-        </a>
-      </div>
-
-      <div class="campaign-width hero-copy">
-        <h1>A $500 reward toward<br>Sam’s Club purchases</h1>
-        <p>Start below to check availability and begin your $500 reward steps.</p>
-      </div>
-
-      <!-- Above-the-Fold Primary CTA -->
-      <div class="campaign-width entry-section">
-        <a href="https://blitzrewarded.com/o/23/912896" class="entry-button">
-          Continue to Claim $500 →
-        </a>
-        <p>Takes less than 2 minutes • U.S. residents 18+</p>
-      </div>
-    </section>
-
-    <div class="campaign-width campaign-content">
-      <!-- Live Claims Ticker (Clickable + Consistent $500 Amounts) -->
-      <section class="claim-ticker" aria-label="Recent reward claims">
-        <a href="https://blitzrewarded.com/o/23/912896" class="claim-card-link">
-          <div class="claim-card" id="claim-card">
-            <span class="claim-avatar" id="ticker-avatar">SM<span class="claim-badge">
-                <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M20 6 9 17l-5-5"></path>
-                </svg>
-              </span>
-            </span>
-            <div class="claim-body">
-              <strong id="ticker-title">Sarah M. claimed a $500 reward</strong>
-              <span id="ticker-meta">Dallas, TX • <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="claim-verified-icon"><path d="M20 6 9 17l-5-5"></path></svg> Verified</span>
-            </div>
-          </div>
-        </a>
-      </section>
-
-      <!-- Claim Steps -->
-      <section class="claim-steps" aria-labelledby="steps-title">
-        <div class="steps-header">
-          <h2 id="steps-title">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="m15 11-1 9"></path>
-              <path d="m19 11-4-7"></path>
-              <path d="M2 11h20"></path>
-              <path d="m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4"></path>
-              <path d="M4.5 15.5h15"></path>
-              <path d="m5 11 4-7"></path>
-              <path d="m9 11 1 9"></path>
-            </svg>
-            How it works
-          </h2>
-          <span>3 Easy Steps</span>
+    <div class="pt-col">
+      <div class="pt-hero">
+        <div class="pt-status" aria-live="polite">
+          <span class="pt-dot"></span>
+          <span>
+            Status: Open &bull; <span class="pt-count" id="batchCount">8</span> rewards left in today's batch
+          </span>
         </div>
 
-        <ol>
-          <li>
-            <span class="claim-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"></path>
-                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
-              </svg>
-            </span>
-            <div>
-              <span class="step-label">Step 1</span>
-              <h3>Enter your registration details</h3>
-              <p>Provide a valid email on the next page so the sponsor can send your reward</p>
-            </div>
-          </li>
-
-          <li>
-            <span class="claim-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect width="18" height="18" x="3" y="3" rx="2"></rect>
-                <path d="m9 12 2 2 4-4"></path>
-              </svg>
-            </span>
-            <div>
-              <span class="step-label">Step 2</span>
-              <h3>Complete partner deals</h3>
-              <p>Explore featured apps, trials, and partner offers to unlock your reward tier</p>
-            </div>
-          </li>
-
-          <li class="final-step">
-            <span class="claim-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M16 10a4 4 0 0 1-8 0"></path>
-                <path d="M3.103 6.034h17.794"></path>
-                <path d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z"></path>
-              </svg>
-            </span>
-            <div>
-              <span class="step-label">Step 3</span>
-              <h3>Claim your $500 reward</h3>
-              <p>Delivered electronically once your deals and claim are verified</p>
-            </div>
-          </li>
-        </ol>
-      </section>
-
-      <!-- Secondary Entry CTA -->
-      <div class="entry-section">
-        <a href="https://blitzrewarded.com/o/23/912896" class="entry-button">
-          Continue to Claim $500 →
-        </a>
-        <p>Instant access • Qualifying deals required (18+)</p>
-      </div>
-
-      <!-- FAQ Section -->
-      <section class="faq-section" aria-label="Common questions">
-        <details>
-          <summary>
-            <span>How do I qualify for the $500 reward?</span>
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="m6 9 6 6 6-6"></path>
-            </svg>
-          </summary>
-          <div class="faq-content">
-            Register on the sponsor's page, complete the required number of qualifying partner deals, and submit your verification claim in accordance with the program terms.
-          </div>
-        </details>
-
-        <details>
-          <summary>
-            <span>What counts as a qualifying deal?</span>
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="m6 9 6 6 6-6"></path>
-            </svg>
-          </summary>
-          <div class="faq-content">
-            Qualifying deals include mobile app downloads, free trials, partner subscriptions, or promotional shopping offers listed on the sponsor portal. Some offers may require a purchase.
-          </div>
-        </details>
-
-        <details>
-          <summary>
-            <span>How do I receive my reward code?</span>
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="m6 9 6 6 6-6"></path>
-            </svg>
-          </summary>
-          <div class="faq-content">
-            Once your deals are verified and your claim is processed by the sponsor, your digital reward is sent directly to the email address you registered with.
-          </div>
-        </details>
-
-        <details>
-          <summary>
-            <span>How many deals do I need to complete?</span>
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="m6 9 6 6 6-6"></path>
-            </svg>
-          </summary>
-          <div class="faq-content">
-            Most participants complete 3 to 4 quick partner deals depending on the reward tier selected on the sponsor page.
-          </div>
-        </details>
-      </section>
-    </div>
-
-    <!-- Footer -->
-    <footer class="site-footer">
-      <div class="campaign-width">
-        <a class="wordmark" href="https://blitzrewarded.com/o/23/912896">GroceryClaim</a>
-        <p class="footer-disclosure">
-          Eligibility and program requirements apply. Reward availability, value, and format are subject to the sponsor’s current terms. Purchases or subscriptions may be required to complete qualifying deals. This independent promotional page is not affiliated with or endorsed by Sam's Club.
+        <span class="pt-brand">Sam's Club</span>
+        <h1>$500 Sam's Club Holiday Gift Card</h1>
+        <p>
+          Spend it on <b>groceries, Christmas gift sets, bakery trays, seasonal decor</b> - anything in your cart
         </p>
-        <p class="copyright">©️ 2026 GroceryClaim. All rights reserved.</p>
       </div>
-    </footer>
 
-    <!-- Mobile Sticky Entry Button -->
-    <div class="mobile-entry">
-      <a href="https://blitzrewarded.com/o/23/912896" class="entry-button">
-        Continue to Claim $500 →
-      </a>
+      <div class="pt-steps">
+        <div class="pt-step-card">
+          <div class="pt-badge">1</div>
+          <div class="pt-step-body">
+            <p>Click "Claim Now"</p>
+          </div>
+        </div>
+
+        <div class="pt-step-card">
+          <div class="pt-badge">2</div>
+          <div class="pt-step-body">
+            <p>Enter your email and basic info</p>
+          </div>
+        </div>
+
+        <div class="pt-step-card has-tip">
+          <div class="pt-badge">3</div>
+          <div class="pt-step-body">
+            <p>Complete 4-5 sponsored deals</p>
+            <div class="pt-tip">
+              <strong>Tip:</strong> Free app downloads and 7-day trials count toward your deals.
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-step-card">
+          <div class="pt-badge">4</div>
+          <div class="pt-step-body">
+            <p>Enjoy your $500 gift card!</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-cta-wrap">
+        <a href="https://rewardsblitz.com/o/23/912896" class="pt-cta-btn">Claim Now</a>
+        <p class="pt-cta-sub">
+          Completion of sponsored deals is required to claim your gift card.
+        </p>
+      </div>
+
+      <div class="pt-faq-wrap">
+        <h2>Frequently Asked Questions</h2>
+        <div class="pt-faq-list">
+          <div class="pt-faq-item">
+            <button type="button" class="pt-faq-btn" aria-expanded="false">
+              <span>How long do the deals take?</span>
+              <svg class="pt-faq-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="pt-faq-body">Most deals are quick sign-ups, app downloads, or free trials that only take a few minutes each to complete.</div>
+          </div>
+          <div class="pt-faq-item">
+            <button type="button" class="pt-faq-btn" aria-expanded="false">
+              <span>What are deals?</span>
+              <svg class="pt-faq-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="pt-faq-body">Deals are promotional offers from partner brands such as mobile games, streaming trials, subscriptions, and shopping offers.</div>
+          </div>
+          <div class="pt-faq-item">
+            <button type="button" class="pt-faq-btn" aria-expanded="false">
+              <span>How many deals do I have to do?</span>
+              <svg class="pt-faq-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="pt-faq-body">You will need to complete 4–5 qualifying sponsored deals on the partner portal to unlock the $500 reward tier.</div>
+          </div>
+          <div class="pt-faq-item">
+            <button type="button" class="pt-faq-btn" aria-expanded="false">
+              <span>When will I receive my gift card?</span>
+              <svg class="pt-faq-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="pt-faq-body">Once your completed deals are verified and you submit your claim, your digital Sam's Club gift card is sent directly to your email.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-reviews-wrap">
+        <div class="pt-tp-summary">
+          <div class="pt-tp-row">
+            <div class="pt-tp-box"><svg viewBox="0 0 24 24" style="fill:#FFF;width:14px;height:14px"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+            <div class="pt-tp-box"><svg viewBox="0 0 24 24" style="fill:#FFF;width:14px;height:14px"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+            <div class="pt-tp-box"><svg viewBox="0 0 24 24" style="fill:#FFF;width:14px;height:14px"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+            <div class="pt-tp-box"><svg viewBox="0 0 24 24" style="fill:#FFF;width:14px;height:14px"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+            <div class="pt-tp-box"><svg viewBox="0 0 24 24" style="fill:#FFF;width:14px;height:14px"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+          </div>
+          <span class="pt-tp-score"><b>Excellent</b> 4.7 out of 5</span>
+          <span class="pt-tp-based">Based on <b>3,412 reviews</b> <span class="pt-tp-logo"><span>&#9733;</span>Trustpilot</span></span>
+        </div>
+
+        <div class="pt-review-card">
+          <div class="pt-review-stars">
+            <div class="pt-review-star-sm"><svg viewBox="0 0 24 24" style="fill:#FFF;width:11px;height:11px"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+            <div class="pt-review-star-sm"><svg viewBox="0 0 24 24" style="fill:#FFF;width:11px;height:11px"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+            <div class="pt-review-star-sm"><svg viewBox="0 0 24 24" style="fill:#FFF;width:11px;height:11px"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+            <div class="pt-review-star-sm"><svg viewBox="0 0 24 24" style="fill:#FFF;width:11px;height:11px"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+            <div class="pt-review-star-sm"><svg viewBox="0 0 24 24" style="fill:#FFF;width:11px;height:11px"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+          </div>
+          <div class="pt-review-title">Covered our whole Christmas grocery run</div>
+          <div class="pt-review-text">Did the deals during my lunch break and got the card the next day. Grabbed party trays, gift sets, and bulk snacks for the family. Saved hundreds honestly.</div>
+          <div class="pt-review-meta">
+            <span class="pt-review-author">Jessica M.</span>
+            <span class="pt-review-date">3 days ago</span>
+          </div>
+        </div>
+
+        <div class="pt-review-card">
+          <div class="pt-review-stars">
+            <div class="pt-review-star-sm"><svg viewBox="0 0 24 24" style="fill:#FFF;width:11px;height:11px"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+            <div class="pt-review-star-sm"><svg viewBox="0 0 24 24" style="fill:#FFF;width:11px;height:11px"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+            <div class="pt-review-star-sm"><svg viewBox="0 0 24 24" style="fill:#FFF;width:11px;height:11px"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+            <div class="pt-review-star-sm"><svg viewBox="0 0 24 24" style="fill:#FFF;width:11px;height:11px"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+            <div class="pt-review-star-sm"><svg viewBox="0 0 24 24" style="fill:#FFF;width:11px;height:11px"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+          </div>
+          <div class="pt-review-title">Saw the .91 tag tip and tried this too</div>
+          <div class="pt-review-text">Was skeptical but the deals were just sign ups and quick trials. Took maybe 15 minutes. Got the code that same evening and ordered our holiday haul right away.</div>
+          <div class="pt-review-meta">
+            <span class="pt-review-author">Brittany K.</span>
+            <span class="pt-review-date">5 days ago</span>
+          </div>
+        </div>
+
+        <div class="pt-review-card">
+          <div class="pt-review-stars">
+            <div class="pt-review-star-sm"><svg viewBox="0 0 24 24" style="fill:#FFF;width:11px;height:11px"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+            <div class="pt-review-star-sm"><svg viewBox="0 0 24 24" style="fill:#FFF;width:11px;height:11px"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+            <div class="pt-review-star-sm"><svg viewBox="0 0 24 24" style="fill:#FFF;width:11px;height:11px"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+            <div class="pt-review-star-sm"><svg viewBox="0 0 24 24" style="fill:#FFF;width:11px;height:11px"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+            <div class="pt-review-star-sm"><svg viewBox="0 0 24 24" style="fill:#FFF;width:11px;height:11px"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+          </div>
+          <div class="pt-review-title">Stocked up on gifts and household essentials</div>
+          <div class="pt-review-text">Used the card on my Sam's Club pickup order and still had enough left over for the post-Christmas clearance run. Super simple and came through fast.</div>
+          <div class="pt-review-meta">
+            <span class="pt-review-author">Danielle W.</span>
+            <span class="pt-review-date">1 week ago</span>
+          </div>
+        </div>
+
+        <p class="pt-legal">
+          Independent promotional page. Not affiliated with or endorsed by Sam's Club or Walmart Inc. U.S. residents 18+ only.
+        </p>
+      </div>
     </div>
-  </main>
+  </div>
 
-  <!-- Live Claims Rotation Script -->
   <script>
-    (function () {
-      const claims = [
-        { name: "Sarah M.", amount: "$500", city: "Dallas, TX", initials: "SM" },
-        { name: "Charlotte L.", amount: "$500", city: "Atlanta, GA", initials: "CL" },
-        { name: "Marcus B.", amount: "$500", city: "Chicago, IL", initials: "MB" },
-        { name: "Jessica T.", amount: "$500", city: "Phoenix, AZ", initials: "JT" },
-        { name: "David K.", amount: "$500", city: "Orlando, FL", initials: "DK" }
-      ];
+    const SPARKS = [
+      { left: "7%", duration: "16.3s", delay: "2.1s", size: 18 },
+      { left: "15%", duration: "19.1s", delay: "6.4s", size: 14 },
+      { left: "24%", duration: "15.2s", delay: "1.4s", size: 12 },
+      { left: "33%", duration: "17.8s", delay: "8.0s", size: 19 },
+      { left: "41%", duration: "21.0s", delay: "4.3s", size: 11 },
+      { left: "49%", duration: "24.5s", delay: "9.7s", size: 15 },
+      { left: "58%", duration: "18.7s", delay: "3.8s", size: 13 },
+      { left: "66%", duration: "20.3s", delay: "11.2s", size: 17 },
+      { left: "75%", duration: "16.9s", delay: "5.1s", size: 12 },
+      { left: "83%", duration: "18.2s", delay: "7.9s", size: 18 },
+      { left: "91%", duration: "22.1s", delay: "1.8s", size: 14 },
+      { left: "12%", duration: "25.4s", delay: "10.5s", size: 10 },
+      { left: "37%", duration: "19.8s", delay: "3.2s", size: 16 },
+      { left: "62%", duration: "23.0s", delay: "8.9s", size: 11 },
+      { left: "88%", duration: "17.4s", delay: "4.7s", size: 15 }
+    ];
+    const sparkLayer = document.getElementById("sparkLayer");
+    SPARKS.forEach(s => {
+      const span = document.createElement("span");
+      span.className = "pt-spark-item";
+      span.style.left = s.left;
+      span.style.animationDuration = s.duration;
+      span.style.animationDelay = s.delay;
+      span.innerHTML = `<svg width="${s.size}" height="${s.size}" viewBox="0 0 36 36"><path fill="rgba(0, 103, 160, 0.14)" d="M18 0l2.8 13.4L36 13.2l-12.2 5.4L27 36l-9-9.8L9 36l3.2-17.4L0 13.2l15.2.2z"/></svg>`;
+      sparkLayer.appendChild(span);
+    });
 
-      let currentIndex = 0;
-      const card = document.getElementById("claim-card");
-      const avatar = document.getElementById("ticker-avatar");
-      const title = document.getElementById("ticker-title");
-      const meta = document.getElementById("ticker-meta");
+    const storageKey = "pt_sams500_batch_left";
+    const countEl = document.getElementById("batchCount");
+    let current = 8;
+    try {
+      const saved = sessionStorage.getItem(storageKey);
+      if (saved && !isNaN(parseInt(saved, 10))) {
+        current = parseInt(saved, 10);
+      } else {
+        current = Math.floor(Math.random() * 6) + 6;
+        sessionStorage.setItem(storageKey, String(current));
+      }
+    } catch {
+      current = Math.floor(Math.random() * 6) + 6;
+    }
+    countEl.textContent = current;
 
-      if (!card || !avatar || !title || !meta) return;
+    function scheduleTick() {
+      const delay = Math.floor(Math.random() * 14000) + 14000;
+      setTimeout(() => {
+        if (current > 2) {
+          current -= 1;
+          try { sessionStorage.setItem(storageKey, String(current)); } catch {}
+          countEl.classList.add("bump");
+          setTimeout(() => {
+            countEl.textContent = current;
+            countEl.classList.remove("bump");
+          }, 220);
+          scheduleTick();
+        }
+      }, delay);
+    }
+    scheduleTick();
 
-      setInterval(() => {
-        card.classList.add("fade-out");
-
-        setTimeout(() => {
-          currentIndex = (currentIndex + 1) % claims.length;
-          const claim = claims[currentIndex];
-
-          avatar.childNodes[0].nodeValue = claim.initials;
-          title.textContent = `${claim.name} claimed a ${claim.amount} reward`;
-          meta.innerHTML = `${claim.city} • <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="claim-verified-icon"><path d="M20 6 9 17l-5-5"></path></svg> Verified`;
-
-          card.classList.remove("fade-out");
-        }, 350);
-      }, 4000);
-    })();
+    document.querySelectorAll(".pt-faq-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const item = btn.closest(".pt-faq-item");
+        const isOpen = item.classList.contains("open");
+        document.querySelectorAll(".pt-faq-item").forEach(i => {
+          i.classList.remove("open");
+          i.querySelector(".pt-faq-btn").setAttribute("aria-expanded", "false");
+        });
+        if (!isOpen) {
+          item.classList.add("open");
+          btn.setAttribute("aria-expanded", "true");
+        }
+      });
+    });
   </script>
 </body>
 </html>
